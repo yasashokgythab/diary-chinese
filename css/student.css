@@ -1,0 +1,728 @@
+/* =========================================================
+   Страница ученика
+   ========================================================= */
+
+.main {
+  margin-left: var(--rail);
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 34px 64px;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.page-head h1 {
+  font-size: clamp(28px, 3.2vw, 39px);
+}
+
+.page-head h1 .hz {
+  margin-left: 5px;
+  font-size: 0.7em;
+  color: var(--jade-2);
+}
+
+.page-head .lede {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.page-head .lede .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--muted-2);
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #e2d0a9;
+  border-radius: 8px;
+  background: var(--gold-soft);
+  color: #80601f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.streak svg {
+  width: 14px;
+  height: 14px;
+}
+
+.streak strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+
+.col-4 {
+  grid-column: span 4;
+}
+
+.col-5 {
+  grid-column: span 5;
+}
+
+.col-6 {
+  grid-column: span 6;
+}
+
+.col-7 {
+  grid-column: span 7;
+}
+
+.col-8 {
+  grid-column: span 8;
+}
+
+.col-12 {
+  grid-column: span 12;
+}
+
+/* ---------- прогресс ---------- */
+
+.progress-card .card__head {
+  margin-bottom: 15px;
+}
+
+.progress-list {
+  display: grid;
+  gap: 14px;
+}
+
+.progress-item {
+  display: grid;
+  gap: 6px;
+}
+
+.progress-item__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.progress-item__label {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.progress-item__label .hz {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.progress-item__side {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.progress-item__side b {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.review-btn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  transition: 0.15s var(--ease);
+}
+
+.review-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.review-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.review-btn.is-on {
+  border-color: #e2d0a9;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.progress-item__detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.progress-item__state {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.progress-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.progress-note svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--gold);
+}
+
+/* ---------- домашние задания ученика ---------- */
+
+.teacher-note {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 11px 12px;
+  border: 1px solid #e2d0a9;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f8f0dd, #fbf7ef);
+}
+
+.teacher-note__seal {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--seal);
+  color: #f8f0e2;
+  font-family: var(--font-hz);
+  font-size: 14px;
+}
+
+.teacher-note strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a5c1f;
+}
+
+.teacher-note p {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+
+.hw-cards {
+  display: grid;
+  gap: 9px;
+}
+
+.hw-card {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 11px;
+  background: #fffdf8;
+  transition: border-color 0.16s var(--ease);
+}
+
+.hw-card:hover {
+  border-color: var(--line);
+}
+
+.hw-card--submitted {
+  border-color: #cddccf;
+  background: linear-gradient(180deg, rgba(226, 234, 225, 0.5), rgba(255, 253, 248, 0.9));
+}
+
+.hw-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hw-card h3 {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hw-card__desc {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hw-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 9.5px;
+  color: var(--muted-2);
+}
+
+.hw-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hw-card__meta svg {
+  width: 11px;
+  height: 11px;
+}
+
+.hw-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line-2);
+}
+
+.hw-card__hint {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.hw-card__hint b {
+  color: var(--ink-2);
+}
+
+.hw-card__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.hw-card__done svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- новости ---------- */
+
+.news {
+  display: grid;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 1fr 28px;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.news-item:first-child {
+  padding-top: 1px;
+}
+
+.news-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.news-item__date {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.news-item h3 {
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.news-item p {
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.news-item__hz {
+  align-self: center;
+  font-family: var(--font-hz);
+  font-size: 25px;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.28;
+  text-align: right;
+}
+
+/* ---------- чат ---------- */
+
+.chat-card .card__head {
+  margin-bottom: 10px;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.chat__who strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.chat__who span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.chat__who span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.chat__log {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 14px 2px;
+}
+
+.msg {
+  display: grid;
+  gap: 3px;
+  max-width: 82%;
+}
+
+.msg--teacher {
+  justify-self: start;
+}
+
+.msg--me {
+  justify-self: end;
+}
+
+.msg__bubble {
+  padding: 8px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 11px;
+  border-top-left-radius: 4px;
+  background: var(--paper-3);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+
+.msg__bubble .hz {
+  font-size: 12.5px;
+}
+
+.msg--me .msg__bubble {
+  border-color: var(--jade);
+  border-top-left-radius: 11px;
+  border-top-right-radius: 4px;
+  background: var(--jade);
+  color: #f6f0e4;
+}
+
+.msg__time {
+  font-size: 8.5px;
+  color: var(--muted-2);
+  letter-spacing: 0.03em;
+}
+
+.msg--me .msg__time {
+  text-align: right;
+}
+
+.msg--typing .msg__bubble {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+}
+
+.typing-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typing 1s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.chat__quick {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 2px 0 9px;
+  scrollbar-width: none;
+}
+
+.chat__quick::-webkit-scrollbar {
+  display: none;
+}
+
+.chat__quick button {
+  flex: 0 0 auto;
+  height: 25px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: 0.15s var(--ease);
+}
+
+.chat__quick button:hover {
+  border-color: var(--jade);
+  color: var(--jade);
+  background: var(--jade-soft);
+}
+
+.chat__form {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-2);
+}
+
+.chat__form .input {
+  flex: 1;
+  height: 38px;
+  font-size: 12px;
+  background: #fffdf8;
+}
+
+.chat__send {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--jade);
+  border-radius: 9px;
+  background: var(--jade);
+  color: #f7f1e4;
+  transition: 0.16s var(--ease);
+}
+
+.chat__send:hover {
+  background: var(--jade-2);
+}
+
+.chat__send svg {
+  width: 16px;
+  height: 16px;
+}
+
+.chat__note {
+  margin-top: 7px;
+  font-size: 9px;
+  color: var(--muted-2);
+  text-align: center;
+}
+
+/* ---------- адаптив ---------- */
+
+@media (max-width: 1080px) {
+  .page {
+    padding: 26px 26px 60px;
+  }
+}
+
+@media (max-width: 920px) {
+  .col-7,
+  .col-5 {
+    grid-column: span 12;
+  }
+
+  .progress-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 22px;
+  }
+
+  .progress-card .card__head {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 20px 16px 92px;
+  }
+
+  .page-head {
+    margin-bottom: 18px;
+  }
+
+  .page-head h1 {
+    font-size: 27px;
+  }
+
+  .page-head h1 .hz {
+    font-size: 0.62em;
+  }
+
+  .head-actions {
+    width: 100%;
+  }
+
+  .head-actions .btn {
+    flex: 1;
+  }
+
+  .streak {
+    margin-left: auto;
+  }
+
+  .progress-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .chat__log {
+    max-height: 340px;
+  }
+
+  .msg {
+    max-width: 88%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hw-card__top {
+    display: block;
+  }
+
+  .hw-card__top .chip {
+    margin-top: 5px;
+  }
+
+  .hw-card__foot .btn {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .news-item {
+    grid-template-columns: 1fr 22px;
+  }
+
+  .news-item__hz {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .main {
+    margin-left: 0;
+  }
+}

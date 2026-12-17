@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход · Бамбук 汉语</title>
+  <meta name="description" content="Вход в электронный журнал кружка китайского языка «Бамбук».">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239c352b'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='36' fill='%23f8f0e2' text-anchor='middle'%3E%E8%AF%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-body">
+
+  <div class="login">
+
+    <aside class="login__art">
+      <svg class="login__bamboo" viewBox="0 0 250 520" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M44 520V52M44 470h18M44 418h18M44 366h18M44 314h18M44 262h18M44 210h18M44 158h18M44 106h18"/>
+        <path d="M172 520V104M172 454h14M172 390h14M172 326h14M172 262h14M172 198h14M172 134h14"/>
+        <path d="M62 300c34-20 58-48 69-88 6 40-17 74-61 104"/>
+        <path d="M62 390c44-24 72-58 82-106 7 46-22 84-72 120"/>
+        <path d="M186 352c28-16 45-40 52-74 4 34-15 62-47 84"/>
+        <path d="M186 250c24-13 38-32 44-61 3 28-12 51-40 70"/>
+        <path d="M28 214C6 202-2 184 0 158c14 12 24 28 31 48"/>
+      </svg>
+
+      <a class="login__brand" href="index.html">
+        <span class="seal" aria-hidden="true">语</span>
+        <span class="login__brand-name">Кружок «Бамбук»<em>汉语电子杂志</em></span>
+      </a>
+
+      <div class="login__art-mid">
+        <span class="login__art-seal" aria-hidden="true">学</span>
+        <p class="login__verse">不积跬步<br>无以至千里</p>
+        <p class="login__verse-note">Не спеша — дальше уйдёшь.</p>
+      </div>
+
+      <div class="login__art-foot">
+        <span>2026 / 2027</span>
+        <span>HSK 1–3 · группа «Бамбук»</span>
+      </div>
+    </aside>
+
+    <main class="login__panel">
+      <div class="login__inner">
+        <a class="login__back" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          На главную
+        </a>
+
+        <p class="eyebrow" id="loginEyebrow">Вход в журнал · 学生</p>
+        <h1 id="loginTitle">С возвращением <span class="hz">欢迎</span></h1>
+        <p class="lede" id="loginLede">Выберите своё имя и введите пароль, который выдал преподаватель.</p>
+
+        <div class="login__role-switch" id="loginRoleSwitch" role="group" aria-label="Роль">
+          <a class="login__role" id="loginRoleStudent" href="login.html">Ученик</a>
+          <a class="login__role" id="loginRoleTeacher" href="login.html?role=teacher">Учитель</a>
+        </div>
+
+        <div class="login__current" id="loginCurrent" hidden>
+          <div>
+            <span class="login__current-label">Вы уже вошли</span>
+            <strong id="loginCurrentName"></strong>
+          </div>
+          <div class="login__current-actions">
+            <a class="btn btn--primary btn--sm" href="student.html" id="loginCurrentCabinet">Открыть кабинет</a>
+            <button class="btn btn--ghost btn--sm" type="button" data-logout>Выйти</button>
+          </div>
+        </div>
+
+        <form class="login-form" id="loginForm" novalidate>
+          <div class="field" id="studentField">
+            <label class="field__label" for="loginStudent">Ученик</label>
+            <select class="select" id="loginStudent" name="student" autocomplete="off"></select>
+            <p class="login-form__hint" id="loginHint">Пароль проверяется локально, в демо-режиме.</p>
+          </div>
+
+          <div class="field" id="teacherField" hidden>
+            <span class="field__label">Учитель</span>
+            <div class="login__teacher" id="teacherName">Владислава Максимовна</div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="loginPassword">Пароль</label>
+            <div class="password-wrap">
+              <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required>
+              <button class="password-toggle" id="togglePassword" type="button" aria-label="Показать пароль" aria-pressed="false">Показать</button>
+            </div>
+          </div>
+
+          <p class="login-error" id="loginError" role="alert" hidden></p>
+
+          <button class="btn btn--primary btn--lg btn--block" type="submit" id="loginSubmit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
+            Войти в журнал
+          </button>
+        </form>
+
+        <section class="login__slots" id="loginSlots" aria-label="Свободные места"></section>
+
+        <div class="login__foot">
+          <span>Нет доступа или забыли пароль? Напишите преподавателю.</span>
+          <a class="link" href="index.html">Выбрать роль</a>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/boot.js" data-scripts="js/ui.js,js/auth.js,js/login.js"></script>
+</body>
+</html>
