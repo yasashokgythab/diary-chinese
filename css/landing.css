@@ -1,0 +1,605 @@
+/* =========================================================
+   Точка входа: выбор роли
+   ========================================================= */
+
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image:
+    radial-gradient(760px 520px at 90% 0%, rgba(169, 133, 68, 0.13), transparent 60%),
+    radial-gradient(640px 480px at 4% 100%, rgba(39, 69, 58, 0.08), transparent 62%);
+}
+
+.land-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px 34px 0;
+}
+
+.land-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.land-brand__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.land-brand__name em {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.land-meta {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.6;
+}
+
+.land {
+  flex: 1;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 34px 34px 44px;
+  display: grid;
+  align-items: center;
+}
+
+.land-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.land-copy {
+  animation: land-up 0.7s var(--ease) both;
+}
+
+.land-copy h1 {
+  font-size: clamp(42px, 5.8vw, 74px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 14px 0 16px;
+}
+
+.land-copy h1 .hz {
+  position: relative;
+  display: inline-block;
+  color: var(--jade);
+  font-size: 0.94em;
+  letter-spacing: 0.04em;
+}
+
+.land-copy h1 .hz::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 0;
+  bottom: 2%;
+  height: 8px;
+  background: linear-gradient(90deg, rgba(178, 91, 60, 0.28), rgba(178, 91, 60, 0));
+  border-radius: 50%;
+  transform: rotate(-1.4deg);
+  z-index: -1;
+}
+
+.land-copy .lede {
+  max-width: 47ch;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.land-facts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.land-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.land-facts i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.role-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(251, 247, 239, 0.86);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    transform 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.role-card::before {
+  content: "";
+  position: absolute;
+  inset: auto -30px -40px auto;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(39, 69, 58, 0.08), transparent 68%);
+  pointer-events: none;
+}
+
+.role-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--jade);
+  box-shadow: var(--shadow-md);
+}
+
+.role-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.role-card__num {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.role-card h2 {
+  font-size: 23px;
+  margin-top: 2px;
+}
+
+.role-card h2 span {
+  font-family: var(--font-hz);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+
+.role-card p {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.role-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 3px 0 2px;
+}
+
+.role-card__list span {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--jade-2);
+  background: var(--jade-soft);
+  border-radius: 4px;
+  padding: 3px 6px;
+  letter-spacing: 0.02em;
+}
+
+.role-card__cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--jade);
+}
+
+.role-card__cta svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s var(--ease);
+}
+
+.role-card:hover .role-card__cta {
+  color: var(--terra-2);
+}
+
+.role-card:hover .role-card__cta svg {
+  transform: translateX(3px);
+}
+
+.palette {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.palette__label {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.swatch i {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1px solid rgba(30, 27, 22, 0.1);
+}
+
+/* ---------- арт-панель ---------- */
+
+.land-art {
+  position: relative;
+  animation: land-up 0.8s 0.12s var(--ease) both;
+}
+
+.art-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.7;
+  min-height: 440px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 46%),
+    linear-gradient(180deg, #f8f2e6, #f1e8d7);
+  overflow: hidden;
+}
+
+.art-frame::before,
+.art-frame::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(39, 69, 58, 0.35);
+}
+
+.art-frame::before {
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.art-frame::after {
+  bottom: 12px;
+  right: 12px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.art-hz {
+  position: absolute;
+  top: 34px;
+  left: -26px;
+  font-family: var(--font-hz);
+  font-size: clamp(190px, 22vw, 300px);
+  line-height: 1;
+  color: rgba(39, 69, 58, 0.09);
+  user-select: none;
+  pointer-events: none;
+}
+
+.art-bamboo {
+  position: absolute;
+  top: 30px;
+  right: 18px;
+  width: 58%;
+  height: 76%;
+  color: var(--jade);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.art-vertical {
+  position: absolute;
+  top: 54px;
+  right: 44px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-hz);
+  font-size: 17px;
+  letter-spacing: 0.34em;
+  color: var(--jade-2);
+  opacity: 0.7;
+}
+
+.art-quote {
+  position: absolute;
+  left: 34px;
+  bottom: 36px;
+  max-width: 250px;
+}
+
+.art-quote .hz {
+  display: block;
+  font-size: 27px;
+  letter-spacing: 0.16em;
+  color: var(--jade);
+  line-height: 1.3;
+}
+
+.art-quote p {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(39, 69, 58, 0.22);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.art-quote small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.art-seal {
+  position: absolute;
+  right: 34px;
+  bottom: 34px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--seal);
+  color: #f8f0e2;
+  font-family: var(--font-hz);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(-3deg);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+}
+
+.art-label {
+  position: absolute;
+  left: 34px;
+  top: 30px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.art-label b {
+  display: block;
+  color: var(--terra);
+}
+
+.land-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 34px 26px;
+  font-size: 9.5px;
+  color: var(--muted-2);
+  letter-spacing: 0.03em;
+}
+
+.land-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.land-foot .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+@keyframes land-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ---------- адаптив ---------- */
+
+@media (max-width: 1000px) {
+  .land-hero {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .land-copy h1 {
+    font-size: clamp(40px, 7vw, 64px);
+  }
+
+  .land-art {
+    order: -1;
+  }
+
+  .art-frame {
+    aspect-ratio: auto;
+    min-height: 300px;
+    max-height: 380px;
+  }
+
+  .art-hz {
+    font-size: 230px;
+    top: 0;
+  }
+
+  .art-quote {
+    bottom: 26px;
+  }
+}
+
+@media (max-width: 760px) {
+  .land-head {
+    padding: 20px 18px 0;
+  }
+
+  .land-meta {
+    display: none;
+  }
+
+  .land {
+    padding: 22px 18px 32px;
+  }
+
+  .land-copy h1 {
+    margin-top: 10px;
+  }
+
+  .roles {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
+  .role-card {
+    padding: 17px;
+  }
+
+  .palette {
+    margin-top: 22px;
+  }
+
+  .art-frame {
+    min-height: 240px;
+    max-height: 300px;
+  }
+
+  .art-hz {
+    font-size: 180px;
+    left: -18px;
+  }
+
+  .art-bamboo {
+    height: 72%;
+  }
+
+  .art-vertical {
+    font-size: 13px;
+    top: 36px;
+    right: 28px;
+  }
+
+  .art-quote {
+    left: 22px;
+    bottom: 20px;
+    max-width: 200px;
+  }
+
+  .art-quote .hz {
+    font-size: 20px;
+  }
+
+  .art-quote p {
+    font-size: 12px;
+  }
+
+  .art-label {
+    left: 22px;
+    top: 20px;
+  }
+
+  .art-seal {
+    right: 22px;
+    bottom: 20px;
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+  }
+
+  .land-foot {
+    padding: 0 18px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .swatch {
+    font-size: 8px;
+  }
+
+  .swatches {
+    gap: 8px;
+  }
+}
