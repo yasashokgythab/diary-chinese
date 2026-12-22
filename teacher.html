@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script src="js/guard-teacher.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет учителя · Бамбук 汉语</title>
+  <meta name="description" content="Расписание, ученики, отметки, домашние задания и материалы кружка китайского языка.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239c352b'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='36' fill='%23f8f0e2' text-anchor='middle'%3E%E8%AF%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/teacher.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="rail">
+      <a class="rail__brand" href="index.html" aria-label="Бамбук — на главную">
+        <span class="seal" aria-hidden="true">语</span>
+        <span class="brand__name">Кружок «Бамбук»<em>汉语电子杂志</em></span>
+      </a>
+
+      <nav class="rail__nav" aria-label="Разделы журнала">
+        <a class="nav-item is-active" href="#schedule" aria-label="Расписание">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+          <span>Расписание</span>
+        </a>
+        <a class="nav-item" href="#students" aria-label="Ученики · 9">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Ученики</span>
+          <span class="nav-item__count">9</span>
+        </a>
+        <a class="nav-item" href="journal.html" aria-label="Журнал посещаемости">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 7h18M3 11h18M3 15h18M7 3v18M17 3v18"/></svg>
+          <span>Журнал</span>
+          <span class="nav-item__count">посещаемость</span>
+        </a>
+        <a class="nav-item" href="#homework" aria-label="Задания · 3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          <span>Задания</span>
+          <span class="nav-item__count">3</span>
+        </a>
+        <a class="nav-item" href="#materials" aria-label="Материалы">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+          <span>Материалы</span>
+        </a>
+      </nav>
+
+      <div class="rail__tip">
+        <svg viewBox="0 0 86 110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M28 110V10M28 92h8M28 72h8M28 52h8M28 32h8"/>
+          <path d="M64 110V38M64 88h6M64 66h6M64 44h6"/>
+          <path d="M36 62c12-8 18-19 21-33 2 14-5 28-19 40"/>
+          <path d="M70 72c9-4 14-12 16-22 1 11-4 20-13 28"/>
+        </svg>
+        <div class="rail__tip-label">字 · совет</div>
+        <p>Повторение —<br>мать учения.</p>
+        <span>温故而知新</span>
+      </div>
+
+      <div class="rail__user">
+        <div class="avatar" aria-hidden="true">ВМ</div>
+        <div>
+          <strong>Владислава Максимовна</strong>
+          <span>Преподаватель · HSK 2</span>
+        </div>
+        <button class="rail__switch" type="button" data-logout title="Выйти" aria-label="Выйти">↗</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div class="mobile-top">
+        <a class="mobile-top__brand" href="index.html">
+          <span class="seal seal--sm" aria-hidden="true">语</span>
+          Журнал учителя
+        </a>
+        <div class="mobile-top__right">
+          <button class="btn btn--icon" type="button" data-logout aria-label="Выйти">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          </button>
+          <div class="avatar avatar--sm" aria-hidden="true">ВМ</div>
+        </div>
+      </div>
+
+      <div class="page">
+
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Среда, 2 декабря · 4-я учебная неделя</p>
+            <h1>Добрый день, Владислава <span class="hz" data-hanzi="老师">老师</span></h1>
+            <p class="lede">
+              Сегодня одно занятие
+              <span class="dot" aria-hidden="true"></span>
+              группа «Бамбук»
+              <span class="dot" aria-hidden="true"></span>
+              HSK 2
+            </p>
+          </div>
+          <div class="head-actions">
+            <a href="journal.html" style="text-decoration: none; "><button class="btn btn--outline" id="markAttendanceBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Посещаемость
+            </button></a>
+            <button class="btn btn--primary" id="newHomeworkBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Новое задание
+            </button>
+          </div>
+        </header>
+
+        <div class="grid">
+
+          <!-- РАСПИСАНИЕ -->
+          <section class="card schedule col-8" id="schedule" data-section>
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Расписание</p>
+                <h2 class="card__title">Занятия недели</h2>
+              </div>
+              <div class="schedule__tools">
+                <label class="sr-only" for="weekSelect">Выберите неделю</label>
+                <select class="select select--sm" id="weekSelect">
+                  <option value="current">30 ноября — 6 декабря</option>
+                  <option value="next">7 — 13 декабря</option>
+                </select>
+                <button class="btn btn--icon" type="button" data-soon="Добавление занятия" title="Добавить занятие" aria-label="Добавить занятие">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="lessons" id="lessonList"></div>
+
+            <div class="schedule__foot">
+              <span id="weekFoot"><strong>3 занятия</strong> · 9 учеников в группе</span>
+              <a class="link" href="#schedule" data-soon="Полное расписание">
+                Всё расписание
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </section>
+
+          <!-- СВОДКА -->
+          <section class="card summary col-4">
+            <span class="summary__bg" aria-hidden="true">学</span>
+            <div class="summary__head">
+              <p class="eyebrow">Сводка</p>
+              <h2 class="card__title">Неделя в цифрах</h2>
+            </div>
+
+            <div class="summary__stats">
+              <div class="stat">
+                <strong id="statAttendance">—</strong>
+                <span>посещаемость</span>
+              </div>
+              <div class="stat">
+                <strong id="statGrade">—</strong>
+                <span>средний балл</span>
+              </div>
+              <div class="stat">
+                <strong id="statHomework">—</strong>
+                <span>сдали ДЗ</span>
+              </div>
+            </div>
+
+            <div class="summary__quote">
+              Повторяя старое, познаёшь новое.
+              <span class="hz" data-hanzi="温故而知新">温故而知新</span>
+              <small>论语 · Лунь юй</small>
+            </div>
+          </section>
+
+          <!-- ПОСЕЩАЕМОСТЬ -->
+          <section class="card attendance col-12" id="attendance" data-section>
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Журнал · 4 занятия</p>
+                <h2 class="card__title">Посещаемость</h2>
+                <p class="card__sub">Последние занятия · нажмите на отметку, чтобы изменить</p>
+              </div>
+              <div class="attendance__summary">
+                <span>Средняя посещаемость</span>
+                <strong id="attendanceAverage">—</strong>
+              </div>
+            </div>
+
+            <div class="table-wrap table-wrap--journal">
+              <table class="journal-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="journal-table__name">Ученик</th>
+                    <th scope="col" class="journal-table__date"><span>Ср</span><b>25.11</b></th>
+                    <th scope="col" class="journal-table__date"><span>Сб</span><b>28.11</b></th>
+                    <th scope="col" class="journal-table__date"><span>Пн</span><b>30.11</b></th>
+                    <th scope="col" class="journal-table__date is-today"><span>Ср</span><b>02.12</b></th>
+                    <th scope="col" class="journal-table__total">За период</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceBody"></tbody>
+              </table>
+            </div>
+
+            <div class="students__legend">
+              <div class="att-legend" id="attendanceLegend">
+                <span><i class="p"></i>Присутствовал</span>
+                <span><i class="l"></i>Опоздал</span>
+                <span><i class="a"></i>Пропустил</span>
+              </div>
+              <span class="tiny">Клик по отметке меняет её: П → О → Н</span>
+            </div>
+          </section>
+
+          <!-- УЧЕНИКИ -->
+          <section class="card students col-12" id="students" data-section>
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Ученики · 9</p>
+                <h2 class="card__title">Успеваемость и прогресс</h2>
+                <p class="card__sub">Средний балл и освоение тем · 4 последних занятия</p>
+              </div>
+              <div class="students__tools">
+                <div class="search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <label class="sr-only" for="studentSearch">Поиск ученика</label>
+                  <input id="studentSearch" type="search" placeholder="Найти ученика…" autocomplete="off">
+                </div>
+                <label class="sr-only" for="sortSelect">Сортировка</label>
+                <select class="select select--sm" id="sortSelect">
+                  <option value="roster">По списку</option>
+                  <option value="name">По имени</option>
+                  <option value="score">По баллу</option>
+                  <option value="attendance">По посещаемости</option>
+                </select>
+                <label class="sr-only" for="groupSelect">Группа</label>
+                <select class="select select--sm" id="groupSelect">
+                  <option value="all">Все группы</option>
+                  <option value="hsk2">HSK 2 · Бамбук</option>
+                  <option value="hsk1">HSK 1 · Ключи</option>
+                </select>
+                <button class="btn btn--outline btn--sm" type="button" id="accessBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+                  Доступы
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="students-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ученик</th>
+                    <th scope="col">Средний балл</th>
+                    <th scope="col">Освоение тем</th>
+                    <th scope="col"><span class="sr-only">Действия</span></th>
+                  </tr>
+                </thead>
+                <tbody id="studentsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="students__legend">
+              <span class="tiny">★ отмечен для повторения</span>
+              <span class="tiny" id="accessLegend">Нажмите на иконку сообщения, чтобы оставить комментарий</span>
+            </div>
+          </section>
+
+          <!-- ДОМАШНЕЕ ЗАДАНИЕ: ФОРМА -->
+          <section class="card homework-form col-5" id="homework" data-section>
+            <div class="card__head card__head--tight">
+              <div>
+                <p class="eyebrow">Добавить</p>
+                <h2 class="card__title">Новое домашнее задание</h2>
+              </div>
+            </div>
+
+            <form class="form" id="hwForm" novalidate>
+              <div class="field">
+                <label class="field__label" for="hwTitle">Тема задания</label>
+                <input class="input" id="hwTitle" type="text" placeholder="Например, пропись 21–30" required>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label class="field__label" for="hwType">Тип</label>
+                  <select class="select" id="hwType">
+                    <option>Иероглифы</option>
+                    <option>Грамматика</option>
+                    <option>Аудирование</option>
+                    <option>Письмо</option>
+                    <option>Разговор</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="hwGroup">Группа</label>
+                  <select class="select" id="hwGroup">
+                    <option>HSK 2 · Бамбук</option>
+                    <option>HSK 1 · Ключи</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hwDue">Срок сдачи</label>
+                <input class="input" id="hwDue" type="date" value="2026-12-09" required>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="hwDesc">Описание <span class="field__hint">необязательно</span></label>
+                <textarea class="textarea" id="hwDesc" placeholder="Что сделать и на что обратить внимание"></textarea>
+              </div>
+
+              <label class="dropzone" for="hwFile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.6-8.5 8.5a6 6 0 0 1-8.5-8.5l8.5-8.5a4 4 0 1 1 5.7 5.7l-8.6 8.5a2 2 0 0 1-2.8-2.8l7.8-7.8"/></svg>
+                <span>
+                  <strong id="hwFileName">Прикрепить файл или пропись</strong>
+                  <small>PDF, PNG, DOCX — до 20 МБ</small>
+                </span>
+                <input id="hwFile" type="file" hidden>
+              </label>
+
+              <label class="checkbox">
+                <input type="checkbox" id="hwPublish" checked>
+                Опубликовать ученикам сразу и показать в их расписании
+              </label>
+
+              <div class="form__submit">
+                <button class="btn btn--primary" type="submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  Опубликовать
+                </button>
+                <button class="btn btn--ghost" type="button" id="hwDraft">Черновик</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ДОМАШНЕЕ ЗАДАНИЕ: СПИСОК -->
+          <section class="card col-7">
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Выдано</p>
+                <h2 class="card__title">Задания группы</h2>
+              </div>
+              <div class="tabs" id="hwTabs" role="tablist" aria-label="Фильтр заданий">
+                <button class="tab is-active" type="button" role="tab" aria-selected="true" data-hw-tab="active">Активные</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-hw-tab="archive">Архив</button>
+              </div>
+            </div>
+
+            <div class="hw-list" id="hwList"></div>
+            <div class="card__foot">
+              <span>Напоминание отправляется всем, кто ещё не сдал</span>
+              <a class="link" href="#homework" data-soon="Архив всех заданий">
+                Весь архив
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </section>
+
+          <!-- МАТЕРИАЛЫ -->
+          <section class="card col-12" id="materials" data-section>
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Библиотека</p>
+                <h2 class="card__title">Материалы к уроку</h2>
+                <p class="card__sub">Ссылки, файлы и короткие тексты — всё, что нужно открыть на занятии</p>
+              </div>
+              <div class="card__tools">
+                <div class="tabs" id="materialTabs" role="tablist" aria-label="Тип материала">
+                  <button class="tab is-active" type="button" role="tab" aria-selected="true" data-mat-tab="all">Все</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-mat-tab="link">Ссылки</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-mat-tab="file">Файлы</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-mat-tab="text">Тексты</button>
+                </div>
+                <button class="btn btn--outline btn--sm" type="button" id="addMaterialBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  Материал
+                </button>
+              </div>
+            </div>
+
+            <div class="materials" id="materialsList"></div>
+
+            <div class="card__foot">
+              <span id="materialsFoot">6 материалов · обновлено сегодня</span>
+              <span class="tiny">Совет: закрепите один материал как обязательный к уроку</span>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- мобильная навигация -->
+  <nav class="tabbar" aria-label="Быстрая навигация">
+    <div class="tabbar__inner">
+      <a href="#schedule" class="is-active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        Расписание
+      </a>
+      <a href="#students">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Ученики
+      </a>
+      <a href="#homework">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+        Задания
+      </a>
+      <a href="#materials">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        Материалы
+      </a>
+    </div>
+  </nav>
+
+  <!-- журнал занятия -->
+  <div class="modal" id="lessonModal" aria-hidden="true">
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+      <div class="modal__head">
+        <p class="eyebrow">Журнал занятия</p>
+        <h2 id="lessonModalTitle">Занятие</h2>
+        <p class="modal__meta" id="lessonModalMeta"></p>
+      </div>
+
+      <div class="modal__section">
+        <h3>Посещаемость · нажмите П / О / Н</h3>
+        <div class="att-grid" id="lessonAttendance"></div>
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary" type="button" id="attendAllBtn">Отметить всех присутствующими</button>
+        <button class="btn btn--outline" type="button" data-close>Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- добавление материала -->
+  <div class="modal" id="materialModal" aria-hidden="true">
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="materialModalTitle">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+      <div class="modal__head">
+        <p class="eyebrow">Библиотека</p>
+        <h2 id="materialModalTitle">Новый материал</h2>
+        <p class="modal__meta">Ссылка, файл или короткий текст к ближайшему уроку</p>
+      </div>
+
+      <form class="form" id="materialForm">
+        <div class="form-row">
+          <div class="field">
+            <label class="field__label" for="matType">Тип</label>
+            <select class="select" id="matType">
+              <option value="link">Ссылка</option>
+              <option value="file">Файл</option>
+              <option value="text">Текст</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="matLesson">К уроку</label>
+            <select class="select" id="matLesson">
+              <option>2 декабря · 了 и 过</option>
+              <option>5 декабря · В чайной</option>
+              <option>7 декабря · Ключи 16–20</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="matTitle">Название</label>
+          <input class="input" id="matTitle" type="text" placeholder="Например, диалог «В чайной»" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="matUrl">Ссылка или описание</label>
+          <input class="input" id="matUrl" type="text" placeholder="https://… или короткое описание">
+        </div>
+
+        <div class="modal__actions">
+          <button class="btn btn--primary" type="submit">Добавить материал</button>
+          <button class="btn btn--outline" type="button" data-close>Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- доступы учеников -->
+  <div class="modal" id="accessModal" aria-hidden="true">
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__panel modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="accessModalTitle">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
+      <div class="modal__head">
+        <p class="eyebrow">Доступы · 学生 / 老师</p>
+        <h2 id="accessModalTitle">Вход и пароли</h2>
+        <p class="modal__meta">Пароли для входа в кабинет. Свободные места можно заполнить именем, иероглифами, пиньинем и паролем — сейчас или позже.</p>
+      </div>
+
+      <div class="access-teacher">
+        <div class="access-teacher__who">
+          <div class="avatar avatar--sm" aria-hidden="true">ВМ</div>
+          <div>
+            <strong>Владислава Максимовна</strong>
+            <span>Учитель · пароль для входа в кабинет</span>
+          </div>
+        </div>
+        <label class="access-row__field access-teacher__field">
+          <span class="sr-only">Пароль учителя</span>
+          <input class="input" type="text" id="teacherPasswordInput" placeholder="Пароль учителя" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+
+      <div class="access-list" id="accessList"></div>
+
+      <p class="access-note">
+        <span class="access-note__mark" aria-hidden="true">锁</span>
+        Это демо-режим: пароли хранятся в браузере. В реальном журнале — только серверная проверка и хеширование.
+      </p>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary" type="button" id="saveAccessBtn">Сохранить доступы</button>
+        <button class="btn btn--outline" type="button" data-close>Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/boot.js" data-scripts="js/ui.js,js/auth.js,js/teacher.js"></script>
+</body>
+</html>

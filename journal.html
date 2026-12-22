@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script src="js/guard-teacher.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Журнал группы · Бамбук 汉语</title>
+  <meta name="description" content="Электронный журнал посещаемости и оценок кружка китайского языка «Бамбук».">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239c352b'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='36' fill='%23f8f0e2' text-anchor='middle'%3E%E8%AF%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/journal.css">
+</head>
+<body class="journal-page">
+
+  <div class="journal-app">
+
+    <header class="jhead">
+      <a class="jhead__brand" href="teacher.html" aria-label="Вернуться в кабинет учителя">
+        <span class="jhead__seal" aria-hidden="true">竹</span>
+        <span class="jhead__brand-text">
+          <span class="jhead__eyebrow">Бамбук · 汉语</span>
+          <strong class="jhead__title">Журнал группы</strong>
+          <span class="jhead__meta">
+            HSK 2
+            <i class="jhead__dot" aria-hidden="true"></i>
+            2026/2027
+            <i class="jhead__dot" aria-hidden="true"></i>
+            <span id="journalTeacher">Владислава Максимовна</span>
+          </span>
+        </span>
+      </a>
+
+      <div class="jhead__actions">
+        <a class="btn btn--ghost btn--sm jhead__back" href="teacher.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          <span>В кабинет</span>
+        </a>
+        <button class="btn btn--ghost btn--sm jhead__logout" type="button" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Выйти</span>
+        </button>
+        <span class="jhead__rule" aria-hidden="true"></span>
+        <button class="btn btn--ghost btn--sm" id="journalBtnPrint" type="button" title="Распечатать журнал">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          <span>Печать</span>
+        </button>
+        <button class="btn btn--ghost btn--sm" id="journalBtnExcel" type="button" title="Скачать таблицу для Excel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Excel</span>
+        </button>
+        <button class="btn btn--icon jhead__up" id="journalBtnUp" type="button" title="Наверх" aria-label="Наверх">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="journal-main">
+
+      <section class="journal-intro">
+        <div class="journal-intro__text">
+          <p class="eyebrow eyebrow--terra">Темы уроков и задания</p>
+          <h1>Журнал посещаемости <span class="hz">出勤</span></h1>
+          <p class="journal-lede">
+            Отмечайте посещаемость и оценки прямо в таблице. Изменения сохраняются
+            автоматически и синхронизируются с кабинетом учителя.
+          </p>
+        </div>
+        <div class="journal-period" aria-label="Период журнала">
+          <span class="journal-period__label">Период</span>
+          <strong class="journal-period__range">02.11 — 09.12.2026</strong>
+          <span class="journal-period__note">16 занятий · группа «Бамбук»</span>
+        </div>
+      </section>
+
+      <section class="jstats" aria-label="Сводка по группе">
+        <article class="jstat jstat--jade">
+          <span class="jstat__label">Ученики</span>
+          <strong class="jstat__value" id="statStudents">—</strong>
+          <span class="jstat__note">в группе</span>
+        </article>
+        <article class="jstat jstat--gold">
+          <span class="jstat__label">Посещаемость</span>
+          <strong class="jstat__value" id="statAttendance">—</strong>
+          <span class="jstat__note">за период</span>
+        </article>
+        <article class="jstat jstat--terra">
+          <span class="jstat__label">Средний балл</span>
+          <strong class="jstat__value" id="statAverage">—</strong>
+          <span class="jstat__note">из 5</span>
+        </article>
+        <article class="jstat jstat--ink">
+          <span class="jstat__label">Пропуски</span>
+          <strong class="jstat__value" id="statMissed">—</strong>
+          <span class="jstat__note">занятий за период</span>
+        </article>
+      </section>
+
+      <section class="journal-card" aria-labelledby="journalTableTitle">
+        <div class="journal-toolbar">
+          <div class="journal-toolbar__left">
+            <h2 class="journal-toolbar__title" id="journalTableTitle">Успеваемость и посещаемость</h2>
+            <span class="journal-badge">Группа «Бамбук»</span>
+            <span class="journal-count" id="journalCount">9 учеников</span>
+          </div>
+          <div class="journal-toolbar__right">
+            <label class="journal-search" for="journalSearch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="journalSearch" type="search" placeholder="Найти ученика…" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+        </div>
+
+        <div class="journal-table-wrap">
+          <table class="journal-table" id="journalTable">
+            <caption class="sr-only">Журнал посещаемости и оценок группы «Бамбук», HSK 2</caption>
+            <thead id="journalHead"></thead>
+            <tbody id="journalBody">
+              <tr>
+                <td class="journal-loading" colspan="19">
+                  <span>竹</span>
+                  Загружаем журнал…
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="journal-foot">
+          <div class="journal-legend">
+            <span class="journal-legend__title">Посещаемость</span>
+            <span class="journal-legend__item"><i class="jmark jmark--p">П</i> был</span>
+            <span class="journal-legend__item"><i class="jmark jmark--l">О</i> опоздал</span>
+            <span class="journal-legend__item"><i class="jmark jmark--a">Н</i> пропустил</span>
+          </div>
+          <div class="journal-legend journal-legend--grades">
+            <span class="journal-legend__title">Оценки</span>
+            <span class="journal-legend__item"><i class="jgrade jgrade--5">5</i> отлично</span>
+            <span class="journal-legend__item"><i class="jgrade jgrade--4">4</i> хорошо</span>
+            <span class="journal-legend__item"><i class="jgrade jgrade--3">3</i> надо поработать</span>
+            <span class="journal-legend__item"><i class="jgrade jgrade--2">2</i> тревога</span>
+          </div>
+          <p class="journal-hint">
+            Клик по оценке открывает редактор. Клик по букве меняет посещаемость:
+            <b>П → О → Н</b>.
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="jpop-scrim" id="journalScrim" hidden></div>
+  <div class="jpop" id="journalPopover" role="dialog" aria-label="Редактор оценки и посещаемости" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/boot.js" data-scripts="js/ui.js,js/auth.js,js/journal.js"></script>
+  <script src="js/journal.js"></script>
+</body>
+</html>
