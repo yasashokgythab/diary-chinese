@@ -47,6 +47,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
           <span>Материалы</span>
         </a>
+        <a class="nav-item" href="#chat" aria-label="Чат с учеником">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+          <span>Чат</span>
+          <span class="nav-item__count" id="chatNavCount">ученики</span>
+        </a>
       </nav>
 
       <div class="rail__tip">
@@ -90,10 +95,10 @@
 
         <header class="page-head">
           <div>
-            <p class="eyebrow">Среда, 2 декабря · 4-я учебная неделя</p>
+            <p class="eyebrow" id="teacherDate">Вторник, 23 декабря · учебная неделя</p>
             <h1>Добрый день, Владислава <span class="hz" data-hanzi="老师">老师</span></h1>
             <p class="lede">
-              Сегодня одно занятие
+              Уроки по вторникам
               <span class="dot" aria-hidden="true"></span>
               группа «Бамбук»
               <span class="dot" aria-hidden="true"></span>
@@ -124,8 +129,8 @@
               <div class="schedule__tools">
                 <label class="sr-only" for="weekSelect">Выберите неделю</label>
                 <select class="select select--sm" id="weekSelect">
-                  <option value="current">30 ноября — 6 декабря</option>
-                  <option value="next">7 — 13 декабря</option>
+                  <option value="current">Текущие уроки (вторник)</option>
+                  <option value="next">Следующие уроки</option>
                 </select>
                 <button class="btn btn--icon" type="button" data-soon="Добавление занятия" title="Добавить занятие" aria-label="Добавить занятие">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -136,7 +141,7 @@
             <div class="lessons" id="lessonList"></div>
 
             <div class="schedule__foot">
-              <span id="weekFoot"><strong>3 занятия</strong> · 9 учеников в группе</span>
+              <span id="weekFoot"><strong>Уроки по вторникам</strong> · 9 учеников в группе</span>
               <a class="link" href="#schedule" data-soon="Полное расписание">
                 Всё расписание
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -390,6 +395,48 @@
             </div>
           </section>
 
+          <!-- ЧАТ С УЧЕНИКОМ -->
+          <section class="card chat-card col-12" id="chat" data-section>
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Сообщения</p>
+                <h2 class="card__title">Чат с учеником</h2>
+                <p class="card__sub">В кабинете ученика отвечает помощник. Здесь вы можете написать ученику сами — сообщение увидит именно выбранный ученик.</p>
+              </div>
+              <div class="chat-head-tools">
+                <label class="sr-only" for="chatStudentSelect">Ученик</label>
+                <select class="select select--sm chat-student-select" id="chatStudentSelect"></select>
+              </div>
+            </div>
+
+            <div class="chat-layout">
+              <div class="chat-contacts" id="chatContacts" aria-label="Ученики"></div>
+
+              <div class="chat-panel">
+                <div class="chat-panel__head">
+                  <div class="avatar" id="chatAvatar" aria-hidden="true">基</div>
+                  <div class="chat__who">
+                    <strong id="chatStudentName">Ученик</strong>
+                    <span id="chatStudentMeta">личный чат</span>
+                  </div>
+                  <span class="chip chip--jade chip--dot" id="chatStatus">учитель отвечает лично</span>
+                </div>
+
+                <div class="chat__log" id="teacherChatLog" aria-live="polite"></div>
+
+                <form class="chat__form" id="teacherChatForm">
+                  <label class="sr-only" for="teacherChatInput">Сообщение ученику</label>
+                  <input class="input" id="teacherChatInput" type="text" placeholder="Написать ученику…" autocomplete="off">
+                  <button class="chat__send" type="submit" aria-label="Отправить сообщение">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  </button>
+                </form>
+
+                <p class="chat__note">Сообщение сохраняется в чат ученика. Помощник в кабинете ученика не отвечает вместо вас.</p>
+              </div>
+            </div>
+          </section>
+
         </div>
       </div>
     </main>
@@ -413,6 +460,10 @@
       <a href="#materials">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
         Материалы
+      </a>
+      <a href="#chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        Чат
       </a>
     </div>
   </nav>
