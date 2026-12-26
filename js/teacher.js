@@ -21,10 +21,10 @@
   var attendanceOverrides = store.get("attendance", {});
 
   var ATTENDANCE_DATES = [
-    { day: "Ср", label: "25.11", full: "25 ноября, среда" },
-    { day: "Сб", label: "28.11", full: "28 ноября, суббота" },
-    { day: "Пн", label: "30.11", full: "30 ноября, понедельник" },
-    { day: "Ср", label: "02.12", full: "2 декабря, среда" },
+    { day: "Вт", label: "24.11", full: "24 ноября, вторник" },
+    { day: "Вт", label: "01.12", full: "1 декабря, вторник" },
+    { day: "Вт", label: "08.12", full: "8 декабря, вторник" },
+    { day: "Вт", label: "15.12", full: "15 декабря, вторник" },
   ];
 
   var homeworks = customHomework.concat(window.ZH.homeworks);
@@ -38,6 +38,7 @@
     hwTab: "active",
     matTab: "all",
     openDetail: null,
+    chatStudent: ((window.ZH && window.ZH.students && window.ZH.students[0] && window.ZH.students[0].id) || "s1"),
   };
 
   /* ---------- утилиты ---------- */
@@ -273,7 +274,8 @@
     var markBtn = $("#markAttendanceBtn");
     if (markBtn) {
       markBtn.addEventListener("click", function () {
-        openLesson("l2");
+        var today = (window.ZH.lessons.current || []).find(function (l) { return l.status === "today"; });
+        openLesson(today ? today.id : "l5");
       });
     }
 
@@ -1222,6 +1224,157 @@
     toast("«" + el.getAttribute("data-soon") + "» — в полной версии журнала");
   });
 
+  /* ---------- чат с учеником ---------- */
+
+  function chatKey(studentId) {
+    return "chat:" + studentId;
+  }
+
+  function defaultChat(student) {
+    var name = ZHAuth.firstName(student) || student.name || "Ученик";
+    return (window.ZH.chat || []).map(function (message, index) {
+      if (index !== 0) return Object.assign({}, message);
+      return Object.assign({}, message, {
+        text: name + ", добрый день! Проверила вашу пропись — иероглиф 茶 получился отлично. 加油！",
+      });
+    });
+  }
+
+  function getChat(studentId) {
+    var student = ZHAuth.find(studentId) || { id: studentId, name: "Ученик" };
+    var stored = store.get(chatKey(studentId), null);
+    if (Array.isArray(stored)) return stored;
+    return defaultChat(student);
+  }
+
+  function setChat(studentId, messages) {
+    store.set(chatKey(studentId), messages);
+  }
+
+  function lastChatPreview(studentId) {
+    var messages = getChat(studentId);
+    if (!messages.length) return "Нет сообщений";
+    var last = messages[messages.length - 1];
+    var prefix = last.from === "teacher" ? "Вы: " : "";
+    var text = String(last.text || "").replace(/\s+/g, " ").trim();
+    if (text.length > 42) text = text.slice(0, 42) + "…";
+    return prefix + text;
+  }
+
+  function renderChatContacts() {
+    var wrap = $("#chatContacts");
+    var select = $("#chatStudentSelect");
+    var students = ZHAuth.students();
+    if (!students.length) return;
+
+    if (!students.some(function (s) { return s.id === state.chatStudent; })) {
+      state.chatStudent = students[0].id;
+    }
+
+    if (wrap) {
+      wrap.innerHTML = students.map(function (student) {
+        var active = student.id === state.chatStudent;
+        return (
+          '<button type="button" class="chat-contact' + (active ? " is-active" : "") + '" data-chat-student="' + esc(student.id) + '">' +
+          '<span class="avatar avatar--sm">' + esc(student.hanzi || "学") + '</span>' +
+          '<span class="chat-contact__body">' +
+          '<strong>' + esc(student.name) + '</strong>' +
+          '<span>' + esc(lastChatPreview(student.id)) + '</span>' +
+          '</span>' +
+          '</button>'
+        );
+      }).join("");
+    }
+
+    if (select) {
+      select.innerHTML = students.map(function (student) {
+        return '<option value="' + esc(student.id) + '"' + (student.id === state.chatStudent ? " selected" : "") + '>' + esc(student.name) + '</option>';
+      }).join("");
+    }
+
+    var navCount = $("#chatNavCount");
+    if (navCount) navCount.textContent = students.length;
+  }
+
+  function renderTeacherChat() {
+    renderChatContacts();
+
+    var student = ZHAuth.find(state.chatStudent) || ZHAuth.students()[0];
+    if (!student) return;
+    state.chatStudent = student.id;
+
+    var avatar = $("#chatAvatar");
+    var name = $("#chatStudentName");
+    var meta = $("#chatStudentMeta");
+    var log = $("#teacherChatLog");
+    var input = $("#teacherChatInput");
+
+    if (avatar) avatar.textContent = student.hanzi || "学";
+    if (name) name.textContent = student.name;
+    if (meta) meta.textContent = (student.hanzi ? student.hanzi + " · " : "") + "личный чат с учеником";
+    if (input) input.placeholder = "Написать " + (ZHAuth.firstName(student) || student.name) + "…";
+
+    if (!log) return;
+    var messages = getChat(student.id);
+    log.innerHTML = messages.map(function (message) {
+      var mine = message.from === "teacher";
+      return (
+        '<div class="msg ' + (mine ? "msg--me" : "msg--teacher") + '">' +
+        '<div class="msg__bubble">' + esc(message.text) + '</div>' +
+        '<div class="msg__time">' + esc(message.time || "") + (mine ? " · вы" : "") + '</div>' +
+        '</div>'
+      );
+    }).join("");
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function sendTeacherMessage(text) {
+    var value = String(text || "").trim();
+    if (!value) return;
+    var studentId = state.chatStudent;
+    var messages = getChat(studentId);
+    messages.push({
+      from: "teacher",
+      text: value,
+      time: "сегодня, " + new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }),
+    });
+    setChat(studentId, messages);
+    var input = $("#teacherChatInput");
+    if (input) input.value = "";
+    renderTeacherChat();
+    var student = ZHAuth.find(studentId);
+    toast("Сообщение отправлено" + (student ? ": " + ZHAuth.firstName(student) : ""));
+  }
+
+  function initTeacherChat() {
+    var form = $("#teacherChatForm");
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var input = $("#teacherChatInput");
+        sendTeacherMessage(input ? input.value : "");
+      });
+    }
+
+    var contacts = $("#chatContacts");
+    if (contacts) {
+      contacts.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-chat-student]");
+        if (!btn) return;
+        state.chatStudent = btn.getAttribute("data-chat-student");
+        renderTeacherChat();
+      });
+    }
+
+    var select = $("#chatStudentSelect");
+    if (select) {
+      select.addEventListener("change", function () {
+        state.chatStudent = select.value;
+        renderTeacherChat();
+      });
+    }
+  }
+
   /* ---------- старт ---------- */
 
   window.addEventListener("storage", function (event) {
@@ -1239,6 +1392,9 @@
       renderAttendance();
       refreshStats();
     }
+    if (event.key && event.key.indexOf("bamboo:chat:") === 0) {
+      renderTeacherChat();
+    }
   });
 
   renderLessons();
@@ -1246,6 +1402,12 @@
   renderStudents();
   renderHomework();
   renderMaterials();
+  renderTeacherChat();
+  var dateEl = $("#teacherDate");
+  if (dateEl && window.ZH && window.ZH.meta && window.ZH.meta.todayLabel) {
+    dateEl.textContent = window.ZH.meta.todayLabel + " · учебная неделя";
+  }
+
   refreshStats();
   updateAccessLegend();
   initLessonEvents();
@@ -1254,5 +1416,6 @@
   initHomeworkEvents();
   initMaterialEvents();
   initAccessEvents();
+  initTeacherChat();
   ZHUI.initNav();
 })();
